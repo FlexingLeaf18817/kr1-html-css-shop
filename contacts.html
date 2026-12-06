@@ -1,58 +1,328 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Контактная информация учебного интернет-магазина.">
-  <title>Контакты – Учебный интернет-магазин</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="Контакты и пункты выдачи VoltMarket." name="description"/>
+  <title>
+   Контакты — VoltMarket
+  </title>
+  <link href="images/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <script defer="" src="js/data.js">
+  </script>
+  <script defer="" src="js/main.js">
+  </script>
+ </head>
+ <body>
+  <a class="skip-link" href="#main">
+   Перейти к содержимому
+  </a>
   <header class="site-header">
-      <div class="site-header__inner">
-          <a class="site-header__logo" href="index.html">ShopProject</a>
-          <nav class="site-nav" aria-label="Основная навигация">
-              <ul class="site-nav__list">
-                  <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-                  <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-                  <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a></li>
-                  <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-                  <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-                  <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
-              </ul>
-          </nav>
-      </div>
-  </header>
-
-  <main class="site-main">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-        <a class="breadcrumbs__link" href="index.html">Главная</a>
-        <span class="breadcrumbs__current">Контакты</span>
+   <div class="container header-inner">
+    <a class="brand" href="index.html">
+     <img alt="" height="42" src="images/logo.svg" width="42"/>
+     <span>
+      volt
+      <span class="brand-accent">
+       market
+      </span>
+      <small>
+       ТЕХНИКА, КОТОРАЯ ЗАРЯЖАЕТ
+      </small>
+     </span>
+    </a>
+    <nav aria-label="Главная навигация" class="main-nav">
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="catalog.html">
+      Каталог
+     </a>
+     <a href="about.html">
+      О нас
+     </a>
+     <a class="is-active" href="contacts.html">
+      Контакты
+     </a>
     </nav>
-
-    <section class="section">
-      <h1>Контакты</h1>
-      <p>Здесь размещается контактная информация учебного интернет-магазина.</p>
-      <ul>
-        <li><strong>Телефон:</strong> +7 (900) 000-00-00</li>
-        <li><strong>E-mail:</strong> info@example.com</li>
-        <li><strong>Адрес:</strong> г. Москва, учебный проект</li>
-        <li><strong>Режим работы:</strong> Пн-Пт с 9:00 до 18:00</li>
-      </ul>
-    </section>
-
-    <section class="section" id="feedback">
-      <h2>Обратная связь</h2>
-      <p>Для отправки заявки используйте форму в модальном окне на главной странице.</p>
-      <a class="button button--primary" href="index.html#contacts">Перейти к форме</a>
-    </section>
+    <div class="header-actions">
+     <a aria-label="Избранное" class="icon-link favorites-link" href="catalog.html?favorites=1">
+      <span aria-hidden="true" class="header-glyph glyph-favorite">
+       ♡
+      </span>
+      <span class="counter" id="favorite-count">
+       0
+      </span>
+     </a>
+     <a aria-label="Корзина" class="icon-link cart-link" href="cart.html">
+      <span aria-hidden="true" class="header-glyph glyph-cart">
+      </span>
+      <span class="counter" id="cart-count">
+       0
+      </span>
+     </a>
+     <a aria-label="Покупки и заявки" class="icon-link orders-link" href="orders.html">
+      <span aria-hidden="true" class="header-glyph glyph-orders">
+       ▤
+      </span>
+      <span class="counter" id="orders-count">
+       0
+      </span>
+     </a>
+     <button aria-label="Переключить тему" class="icon-button" data-theme-toggle="" type="button">
+      ☾
+     </button>
+     <button aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button">
+      ☰
+     </button>
+    </div>
+   </div>
+  </header>
+  <main id="main">
+   <section class="page-hero">
+    <div class="container">
+     <span class="eyebrow">
+      МЫ РЯДОМ
+     </span>
+     <h1>
+      Есть вопросы?
+      <br/>
+      <span>
+       Мы на связи.
+      </span>
+     </h1>
+     <p>
+      Поможем с выбором, заказом и получением покупки.
+     </p>
+     <div class="breadcrumbs">
+      <a href="index.html">
+       Главная
+      </a>
+      <span>
+       /
+      </span>
+      <span>
+       Контакты
+      </span>
+     </div>
+    </div>
+   </section>
+   <section class="container section contact-layout">
+    <div class="contact-cards">
+     <article class="contact-card">
+      <span class="contact-icon">
+       ✉
+      </span>
+      <span class="eyebrow">
+       ПОЧТА
+      </span>
+      <h2>
+       Напиши нам
+      </h2>
+      <a href="mailto:hello@voltmarket.example">
+       hello@voltmarket.example ↗
+      </a>
+      <p>
+       Для вопросов по товарам и заказам.
+      </p>
+     </article>
+     <article class="contact-card">
+      <span class="contact-icon">
+       ⌕
+      </span>
+      <span class="eyebrow">
+       ТЕЛЕФОН
+      </span>
+      <h2>
+       Позвони нам
+      </h2>
+      <a href="tel:+78005553535">
+       8 (800) 555-35-35
+      </a>
+      <p>
+       Бесплатно по России, ежедневно 09:00–21:00.
+      </p>
+     </article>
+     <article class="contact-card">
+      <span class="contact-icon">
+       ➤
+      </span>
+      <span class="eyebrow">
+       TELEGRAM
+      </span>
+      <h2>
+       Мы в мессенджере
+      </h2>
+      <a href="https://t.me/voltmarket_demo" rel="noopener" target="_blank">
+       @voltmarket_demo ↗
+      </a>
+      <p>
+       Короткие вопросы и консультации.
+      </p>
+     </article>
+    </div>
+    <aside class="contact-aside">
+     <span class="eyebrow">
+      СЛУЖБА ПОДДЕРЖКИ
+     </span>
+     <h2>
+      Не оставим
+      <br/>
+      один на один с выбором.
+     </h2>
+     <p>
+      Напиши нам или позвони. Поможем подобрать устройство под бюджет, объясним характеристики и подскажем, где забрать заказ.
+     </p>
+     <a class="button button-primary" href="mailto:hello@voltmarket.example?subject=Вопрос%20по%20VoltMarket">
+      Написать письмо ↗
+     </a>
+    </aside>
+   </section>
+   <section class="section section-muted">
+    <div class="container">
+     <div class="section-heading">
+      <div>
+       <span class="eyebrow">
+        САМОВЫВОЗ
+       </span>
+       <h2>
+        Наши магазины.
+       </h2>
+      </div>
+      <p>
+       Выбери удобную точку получения при оформлении заказа.
+      </p>
+     </div>
+     <div class="stores-grid">
+      <article class="store-card">
+       <span class="store-number">
+        01
+       </span>
+       <h3>
+        Центральный
+       </h3>
+       <p>
+        ул. Тверская, 12
+       </p>
+       <span class="store-hours">
+        Ежедневно · 10:00–22:00
+       </span>
+      </article>
+      <article class="store-card">
+       <span class="store-number">
+        02
+       </span>
+       <h3>
+        Сити
+       </h3>
+       <p>
+        Пресненская наб., 8
+       </p>
+       <span class="store-hours">
+        Ежедневно · 10:00–22:00
+       </span>
+      </article>
+      <article class="store-card">
+       <span class="store-number">
+        03
+       </span>
+       <h3>
+        Северный
+       </h3>
+       <p>
+        Ленинградский пр., 36
+       </p>
+       <span class="store-hours">
+        Ежедневно · 10:00–21:00
+       </span>
+      </article>
+     </div>
+    </div>
+   </section>
   </main>
-
   <footer class="site-footer">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+   <div class="container footer-grid">
+    <div class="footer-brand">
+     <a class="brand" href="index.html">
+      <img alt="" height="42" src="images/logo.svg" width="42"/>
+      <span>
+       volt
+       <span class="brand-accent">
+        market
+       </span>
+       <small>
+        ТЕХНИКА, КОТОРАЯ ЗАРЯЖАЕТ
+       </small>
+      </span>
+     </a>
+     <p>
+      Техника для идей, работы и жизни. Выбирайте устройства, которые подходят именно вам.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Навигация
+     </h3>
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="catalog.html">
+      Каталог товаров
+     </a>
+     <a href="about.html">
+      О нас
+     </a>
+     <a href="orders.html">
+      Покупки и заявки
+     </a>
+     <a href="contacts.html">
+      Контакты
+     </a>
+    </div>
+    <div>
+     <h3>
+      Мы на связи
+     </h3>
+     <a href="mailto:hello@voltmarket.example">
+      hello@voltmarket.example
+     </a>
+     <a href="tel:+78005553535">
+      8 (800) 555-35-35
+     </a>
+     <a href="https://t.me/voltmarket_demo" rel="noopener" target="_blank">
+      Telegram ↗
+     </a>
+    </div>
+    <div>
+     <h3>
+      График поддержки
+     </h3>
+     <p>
+      Ежедневно
+      <br/>
+      09:00–21:00 (МСК)
+     </p>
+     <p class="footer-note">
+      Ответим на вопросы по заказам и товарам.
+     </p>
+    </div>
+   </div>
+   <div class="container footer-bottom">
+    <span>
+     © 2026 VoltMarket. Все права защищены.
+    </span>
+    <span>
+     Сделано с Уважением к потребителю
+    </span>
+   </div>
   </footer>
-
-  <a href="#" class="scroll-top" aria-label="Наверх">↑</a>
-</body>
+  <div aria-live="polite" class="toast" id="toast" role="status">
+  </div>
+  <button aria-label="Наверх" class="back-to-top" type="button">
+   <span aria-hidden="true" class="top-orbit">
+   </span>
+  </button>
+ </body>
 </html>
+

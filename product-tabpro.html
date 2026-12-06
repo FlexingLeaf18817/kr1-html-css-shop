@@ -1,79 +1,388 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Подробное описание Планшета TabPro 11.">
-    <title>Планшет TabPro 11 – Учебный интернет-магазин</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js" defer></script>
-</head>
-<body>
-    <header class="site-header">
-        <div class="site-header__inner">
-            <a class="site-header__logo" href="index.html">ShopProject</a>
-            <nav class="site-nav" aria-label="Основная навигация">
-                <ul class="site-nav__list">
-                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main class="site-main">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-            <a class="breadcrumbs__link" href="index.html">Главная</a>
-            <span class="breadcrumbs__current">/</span>
-            <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
-            <span class="breadcrumbs__current">Планшет TabPro 11</span>
-        </nav>
-
-        <section class="section product-details">
-            <div class="product-details__image-wrapper">
-                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=800&auto=format&fit=crop" alt="Планшет TabPro 11" class="product-details__image">
-            </div>
-            
-            <div class="product-details__info">
-                <h1 class="product-details__title">Планшет TabPro 11</h1>
-                <p class="product-details__price">32 000 руб.</p>
-                <p class="product-details__desc">
-                    Идеальное устройство для работы, учебы и развлечений. Огромный 11-дюймовый экран с разрешением 2K делает просмотр фильмов и чтение книг максимально комфортным. Поддерживает стилус для заметок и рисования. Легкий металлический корпус и стереодинамики создают эффект полного погружения.
-                </p>
-                
-                <ul class="product-details__features">
-                    <li><strong>Экран:</strong> 11" IPS, 2560x1600</li>
-                    <li><strong>Память:</strong> 8 ГБ ОЗУ / 128 ГБ ПЗУ</li>
-                    <li><strong>Аккумулятор:</strong> 8000 мАч</li>
-                    <li><strong>Особенности:</strong> Поддержка стилуса, 4 динамика</li>
-                </ul>
-
-                <button class="button button--primary product-card__button" type="button" data-product="Планшет TabPro 11" style="padding: 16px 32px; font-size: 18px;">Заказать сейчас</button>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-    </footer>
-
-    <a href="#" class="scroll-top" aria-label="Наверх">↑</a>
-
-    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-        <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
-        <form class="order-form" id="order-form" action="#" method="post" novalidate>
-            <input id="selected-product" name="selected-product" type="hidden">
-            <div class="order-form__field"><label class="order-form__label" for="order-name">Имя</label><input class="order-form__input" id="order-name" name="name" type="text" required></div>
-            <div class="order-form__field"><label class="order-form__label" for="order-email">E-mail</label><input class="order-form__input" id="order-email" name="email" type="email" required></div>
-            <div class="order-form__field"><label class="order-form__label" for="order-phone">Телефон</label><input class="order-form__input" id="order-phone" name="phone" type="tel" required></div>
-            <div class="order-form__actions">
-                <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
-                <button class="button button--primary" type="submit">Отправить</button>
-            </div>
-        </form>
-    </dialog>
-    <p class="success-message" id="success-message" hidden>Форма успешно отправлена!</p>
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="Описание товара VoltMarket." name="description"/>
+  <title>
+   Товар — VoltMarket
+  </title>
+  <link href="images/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <script defer="" src="js/data.js">
+  </script>
+  <script defer="" src="js/main.js">
+  </script>
+ </head>
+ <body>
+  <a class="skip-link" href="#main">
+   Перейти к содержимому
+  </a>
+  <header class="site-header">
+   <div class="container header-inner">
+    <a class="brand" href="index.html">
+     <img alt="" height="42" src="images/logo.svg" width="42"/>
+     <span>
+      volt
+      <span class="brand-accent">
+       market
+      </span>
+      <small>
+       ТЕХНИКА, КОТОРАЯ ЗАРЯЖАЕТ
+      </small>
+     </span>
+    </a>
+    <nav aria-label="Главная навигация" class="main-nav">
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="catalog.html">
+      Каталог
+     </a>
+     <a href="about.html">
+      О нас
+     </a>
+     <a href="contacts.html">
+      Контакты
+     </a>
+    </nav>
+    <div class="header-actions">
+     <a aria-label="Избранное" class="icon-link favorites-link" href="catalog.html?favorites=1">
+      <span aria-hidden="true" class="header-glyph glyph-favorite">
+       ♡
+      </span>
+      <span class="counter" id="favorite-count">
+       0
+      </span>
+     </a>
+     <a aria-label="Корзина" class="icon-link cart-link" href="cart.html">
+      <span aria-hidden="true" class="header-glyph glyph-cart">
+      </span>
+      <span class="counter" id="cart-count">
+       0
+      </span>
+     </a>
+     <a aria-label="Покупки и заявки" class="icon-link orders-link" href="orders.html">
+      <span aria-hidden="true" class="header-glyph glyph-orders">
+       ▤
+      </span>
+      <span class="counter" id="orders-count">
+       0
+      </span>
+     </a>
+     <button aria-label="Переключить тему" class="icon-button" data-theme-toggle="" type="button">
+      ☾
+     </button>
+     <button aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button">
+      ☰
+     </button>
+    </div>
+   </div>
+  </header>
+  <main class="container product-page" id="main">
+   <div class="breadcrumbs">
+    <a href="index.html">
+     Главная
+    </a>
+    <span>
+     /
+    </span>
+    <a href="catalog.html">
+     Каталог
+    </a>
+    <span>
+     /
+    </span>
+    <span id="product-crumb">
+     Товар
+    </span>
+   </div>
+   <section class="product-detail" data-product-page="tabpro" id="product-detail">
+    <div class="product-detail-image">
+     <span class="product-detail-badge" id="detail-tag">
+      ВЫБОР VOLTMARKET
+     </span>
+     <img alt="Фотография товара" id="detail-image" src="images/nova-x.webp"/>
+     <div aria-label="Фотографии товара" class="detail-gallery" id="detail-gallery">
+     </div>
+    </div>
+    <div class="product-detail-copy">
+     <span class="eyebrow" id="detail-category">
+      КАТЕГОРИЯ
+     </span>
+     <h1 id="detail-name">
+      Загрузка товара…
+     </h1>
+     <div class="detail-rating" id="detail-rating">
+      ★★★★★
+      <span>
+       4.9 · отзывы покупателей
+      </span>
+     </div>
+     <p class="detail-description" id="detail-description">
+     </p>
+     <div class="detail-price">
+      <strong id="detail-price">
+      </strong>
+      <del id="detail-old-price">
+      </del>
+     </div>
+     <div class="detail-stock" id="detail-stock">
+      В наличии
+     </div>
+     <button class="button button-primary button-wide" id="detail-order" type="button">
+      Заказать товар ↗
+     </button>
+     <button class="button button-secondary button-wide" id="detail-cart" type="button">
+      ＋ В корзину
+     </button>
+     <button class="button button-secondary button-wide" id="detail-favorite" type="button">
+      ♡ В избранное
+     </button>
+     <div class="detail-specs">
+      <h2>
+       Характеристики
+      </h2>
+      <ul id="detail-spec-list">
+      </ul>
+     </div>
+     <div class="detail-extra" id="detail-extra">
+     </div>
+     <p class="detail-note">
+      Характеристики указаны для выбранной модели. Комплектация и параметры могут зависеть от партии поставки.
+     </p>
+    </div>
+   </section>
+   <section class="review-section">
+    <span class="eyebrow">
+     МНЕНИЕ ПОКУПАТЕЛЕЙ
+    </span>
+    <h2>
+     Отзывы о товаре
+    </h2>
+    <div class="review-list" id="product-reviews">
+    </div>
+    <form class="review-form" id="product-review-form">
+     <h3>
+      Оставить отзыв
+     </h3>
+     <input maxlength="40" name="name" placeholder="Ваше имя" required=""/>
+     <select name="rating">
+      <option value="5">
+       ★★★★★ — 5
+      </option>
+      <option value="4">
+       ★★★★ — 4
+      </option>
+      <option value="3">
+       ★★★ — 3
+      </option>
+      <option value="2">
+       ★★ — 2
+      </option>
+      <option value="1">
+       ★ — 1
+      </option>
+     </select>
+     <textarea maxlength="500" name="text" placeholder="Поделитесь впечатлением" required=""></textarea>
+     <button class="button button-primary" type="submit">
+      Опубликовать отзыв
+     </button>
+    </form>
+   </section>
+  </main>
+  <footer class="site-footer">
+   <div class="container footer-grid">
+    <div class="footer-brand">
+     <a class="brand" href="index.html">
+      <img alt="" height="42" src="images/logo.svg" width="42"/>
+      <span>
+       volt
+       <span class="brand-accent">
+        market
+       </span>
+       <small>
+        ТЕХНИКА, КОТОРАЯ ЗАРЯЖАЕТ
+       </small>
+      </span>
+     </a>
+     <p>
+      Техника для идей, работы и жизни. Выбирайте устройства, которые подходят именно вам.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Навигация
+     </h3>
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="catalog.html">
+      Каталог товаров
+     </a>
+     <a href="about.html">
+      О нас
+     </a>
+     <a href="orders.html">
+      Покупки и заявки
+     </a>
+     <a href="contacts.html">
+      Контакты
+     </a>
+    </div>
+    <div>
+     <h3>
+      Мы на связи
+     </h3>
+     <a href="mailto:hello@voltmarket.example">
+      hello@voltmarket.example
+     </a>
+     <a href="tel:+78005553535">
+      8 (800) 555-35-35
+     </a>
+     <a href="https://t.me/voltmarket_demo" rel="noopener" target="_blank">
+      Telegram ↗
+     </a>
+    </div>
+    <div>
+     <h3>
+      График поддержки
+     </h3>
+     <p>
+      Ежедневно
+      <br/>
+      09:00–21:00 (МСК)
+     </p>
+     <p class="footer-note">
+      Ответим на вопросы по заказам и товарам.
+     </p>
+    </div>
+   </div>
+   <div class="container footer-bottom">
+    <span>
+     © 2026 VoltMarket. Все права защищены.
+    </span>
+    <span>
+     Сделано с Уважением к потребителю
+    </span>
+   </div>
+  </footer>
+  <dialog aria-labelledby="order-title" class="order-dialog" id="order-dialog">
+   <form class="dialog-close-form" method="dialog">
+    <button aria-label="Закрыть окно" class="dialog-close">
+     ×
+    </button>
+   </form>
+   <div class="dialog-content">
+    <span class="eyebrow">
+     БЫСТРОЕ ОФОРМЛЕНИЕ
+    </span>
+    <h2 id="order-title">
+     Забронировать товар
+    </h2>
+    <p class="dialog-intro">
+     Оставь контакты — менеджер подтвердит наличие и время получения.
+    </p>
+    <form class="order-form" id="order-form">
+     <input id="order-product-id" name="product" type="hidden"/>
+     <label>
+      Товар
+      <input id="order-product-name" readonly=""/>
+     </label>
+     <div class="form-row">
+      <label>
+       Ваше имя
+       <input autocomplete="name" name="name" placeholder="Как к вам обращаться?" required=""/>
+      </label>
+      <label>
+       Телефон
+       <input autocomplete="tel" inputmode="numeric" maxlength="18" name="phone" placeholder="7 (9__) ___ __ __" required="" type="tel"/>
+      </label>
+     </div>
+     <label>
+      Магазин для самовывоза
+      <select id="store-select" name="store" required="">
+       <option value="Центральный — ул. Тверская, 12">
+        Центральный — ул. Тверская, 12
+       </option>
+       <option value="Сити — Пресненская наб., 8">
+        Сити — Пресненская наб., 8
+       </option>
+       <option value="Северный — Ленинградский пр., 36">
+        Северный — Ленинградский пр., 36
+       </option>
+      </select>
+     </label>
+     <div class="store-picker">
+      <div aria-label="Схематичная карта расположения трёх магазинов" class="store-map" role="img">
+       <span class="map-road road-a">
+       </span>
+       <span class="map-road road-b">
+       </span>
+       <button aria-label="Центральный магазин" class="map-pin pin-a is-selected" data-store="Центральный — ул. Тверская, 12" type="button">
+        1
+       </button>
+       <button aria-label="Магазин Сити" class="map-pin pin-b" data-store="Сити — Пресненская наб., 8" type="button">
+        2
+       </button>
+       <button aria-label="Северный магазин" class="map-pin pin-c" data-store="Северный — Ленинградский пр., 36" type="button">
+        3
+       </button>
+       <span class="map-caption">
+        МОСКВА · ПУНКТЫ ВЫДАЧИ
+       </span>
+      </div>
+      <div class="store-list">
+       <button class="store-option is-selected" data-store="Центральный — ул. Тверская, 12" type="button">
+        <b>
+         01 · Центральный
+        </b>
+        <small>
+         ул. Тверская, 12
+        </small>
+       </button>
+       <button class="store-option" data-store="Сити — Пресненская наб., 8" type="button">
+        <b>
+         02 · Сити
+        </b>
+        <small>
+         Пресненская наб., 8
+        </small>
+       </button>
+       <button class="store-option" data-store="Северный — Ленинградский пр., 36" type="button">
+        <b>
+         03 · Северный
+        </b>
+        <small>
+         Ленинградский пр., 36
+        </small>
+       </button>
+      </div>
+     </div>
+     <label class="consent">
+      <input required="" type="checkbox"/>
+      <span>
+       Согласен(на) на обработку данных для связи по заявке.
+      </span>
+     </label>
+     <button class="button button-primary button-wide" type="submit">
+      Отправить заявку ↗
+     </button>
+     <p class="form-hint">
+      Заявка будет сохранена в вашем списке покупок / заявок на этом устройстве.
+     </p>
+     <p class="form-success" hidden="" id="order-success" role="status">
+      Заявка принята и сохранена в списке покупок / заявок.
+     </p>
+    </form>
+   </div>
+  </dialog>
+  <div aria-live="polite" class="toast" id="toast" role="status">
+  </div>
+  <button aria-label="Наверх" class="back-to-top" type="button">
+   <span aria-hidden="true" class="top-orbit">
+   </span>
+  </button>
+ </body>
 </html>
+
