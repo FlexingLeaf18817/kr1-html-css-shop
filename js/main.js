@@ -30,6 +30,16 @@
     return summary.length > limit ? `${summary.slice(0, limit - 1).trimEnd()}…` : summary;
   }
   const money = formatPrice;
+  function buildProductSeoDescription(product) {
+    const details = (product.specs || []).slice(0, 3).join(', ');
+    return `${product.name} — ${product.category.toLowerCase()}. ${product.description || product.short} ${details}`.slice(0, 320);
+  }
+  function findProducts(query) {
+    const normalized = String(query || '').trim().toLocaleLowerCase('ru-RU');
+    if (!normalized) return [];
+    return products.filter(product => [product.name, product.category, product.short, product.description, ...(product.specs || [])]
+      .join(' ').toLocaleLowerCase('ru-RU').includes(normalized));
+  }
   function responsiveImageAttrs(src, alt, loading = 'lazy') {
     const safeSrc = String(src || '');
     const safeAlt = String(alt || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -164,7 +174,7 @@
     let grid = $('#catalog-grid'); if (!grid)
       return; const params = new URLSearchParams(location.search), q = ($('#catalog-search')?.value || '').trim().toLowerCase(), cat = $('input[name=category]:checked')?.value || 'all', favOnly = $('#favorites-only')?.checked || params.get('favorites') === '1', promoOnly = $('#promo-only')?.checked || params.get('promo') === '1'; if ($('#favorites-only'))
       $('#favorites-only').checked = favOnly; if ($('#promo-only'))
-      $('#promo-only').checked = promoOnly; let arr = products.filter(p => (cat === 'all' || p.category === cat) && (!promoOnly || p.promo) && (!favOnly || favorites.has(p.id)) && (!q || `${p.name} ${p.category} ${p.short}`.toLowerCase().includes(q))); let sort = $('#catalog-sort')?.value || 'popular'; if (sort === 'price-asc')
+      $('#promo-only').checked = promoOnly; let arr = products.filter(p => (cat === 'all' || p.category === cat) && (!promoOnly || p.promo) && (!favOnly || favorites.has(p.id)) && (!q || `${p.name} ${p.category} ${p.short} ${p.description || ''} ${(p.specs || []).join(' ')}`.toLowerCase().includes(q))); let sort = $('#catalog-sort')?.value || 'popular'; if (sort === 'price-asc')
       arr.sort((a, b) => a.price - b.price); if (sort === 'price-desc')
       arr.sort((a, b) => b.price - a.price); if (sort === 'rating')
       arr.sort((a, b) => average(b) - average(a)); if (sort === 'popular')
@@ -341,7 +351,12 @@
     $('#product-crumb').textContent = p.name;
     $('#detail-category').textContent = p.category.toUpperCase();
     $('#detail-name').textContent = p.name;
-    $('#detail-description').textContent = p.short;
+    $('#detail-description').textContent = p.description || p.short;
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (descriptionMeta) descriptionMeta.content = buildProductSeoDescription(p) + ' Купить в VoltMarket.';
+    document.title = `${p.name} — купить в VoltMarket`;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = location.href;
     const gallery = (p.gallery && p.gallery.length ? p.gallery : [p.image]).filter(Boolean);
     $('#detail-image').src = gallery[0] || p.image;
     $('#detail-image').alt = p.name;
@@ -429,6 +444,9 @@
       document.body.classList.add('light-theme'); apply(); $('[data-theme-toggle]')?.addEventListener('click', () => { document.body.classList.toggle('light-theme'); write('voltmarket-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); apply(); });
   }
   function initFilters() {
+    const initialQuery = new URLSearchParams(location.search).get('q');
+    const searchField = $('#catalog-search');
+    if (searchField && initialQuery && !searchField.value) searchField.value = initialQuery;
     const params = new URLSearchParams(location.search); if ($('#promo-only'))
       $('#promo-only').checked = params.get('promo') === '1'; if ($('#favorites-only'))
       $('#favorites-only').checked = params.get('favorites') === '1';['catalog-search', 'catalog-sort', 'promo-only', 'favorites-only'].forEach(id => $('#' + id)?.addEventListener($('#' + id).type === 'search' ? 'input' : 'change', renderCatalog)); $$('input[name=category]').forEach(x => x.addEventListener('change', renderCatalog)); function reset() {
@@ -572,6 +590,26 @@
     if (!document.hidden)
       refreshSharedUI();
   });
+
+  // Site-wide search: send the visitor to the catalog with the entered query.
+  $$('.site-search').forEach(form => {
+    form.addEventListener('submit', event => {
+      const field = form.querySelector('input[name="q"]');
+      const query = (field?.value || '').trim();
+      if (!query) { event.preventDefault(); field?.focus(); return; }
+      form.action = 'catalog.html';
+    });
+  });
+  // Public demo API: helpers can be demonstrated from the browser console.
+  window.VoltMarketDemo = Object.freeze({
+    formatPrice,
+    calculateDiscount,
+    getProductStatus,
+    createProductSummary,
+    buildProductSeoDescription,
+    findProducts
+  });
+
   syncState();
   initAccount();
   initTheme();
